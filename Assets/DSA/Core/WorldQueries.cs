@@ -17,7 +17,14 @@ namespace FrontierDispatch.Core
     /// </summary>
     public sealed class WorldQueries
     {
+        
         private readonly WorldData _world;
+
+
+        private readonly Dictionary<int, Location> _locationById = new Dictionary<int, Location>();
+        private readonly Dictionary<int, List<Connection>> _connectionsByFromLocationId = new Dictionary<int, List<Connection>>();
+
+
 
         public WorldQueries(WorldData world)
         {
@@ -52,5 +59,26 @@ namespace FrontierDispatch.Core
 
             return result;
         }
+    
+         public void WorldDictionaries()
+        {
+            foreach (var location in _world.Locations)
+            {
+                _locationById.Add(location.Id, location);
+            }
+
+            foreach (var connection in _world.Connections)
+            {
+                
+            }
+
+
+        }
+    
+    
+    
+    
     }
+
+
 }
