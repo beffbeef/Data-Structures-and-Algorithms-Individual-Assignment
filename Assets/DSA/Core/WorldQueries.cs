@@ -17,15 +17,17 @@ namespace FrontierDispatch.Core
     /// </summary>
     public sealed class WorldQueries
     {
-        
         private readonly WorldData _world;
 
+<<<<<<< HEAD
 
         private readonly Dictionary<int, Location> _locationById = new Dictionary<int, Location>();
         private readonly Dictionary<int, List<Connection>> _connectionsFromLocationId = new Dictionary<int, List<Connection>>();
 
 
 
+=======
+>>>>>>> parent of 5ac3f82 (Started Dictionary)
         public WorldQueries(WorldData world)
         {
             _world = world ?? throw new ArgumentNullException(nameof(world));
@@ -81,10 +83,11 @@ namespace FrontierDispatch.Core
 
             return result;
         }
+<<<<<<< HEAD
     
       
     
+=======
+>>>>>>> parent of 5ac3f82 (Started Dictionary)
     }
-
-
 }
