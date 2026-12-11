@@ -15,8 +15,9 @@ namespace FrontierDispatch.Tests
     {
         // These tests document later assignment contracts without making the
         // untouched baseline red. Remove Ignore when you reach the named phase.
-
-        [Test, Ignore("Phase 3: enable when implementing the binary min-heap priority queue.")]
+        
+        // Phase 3
+        [Test]
         public void PriorityQueue_EnqueueAndDequeue_ReturnsLowestPriorityFirst()
         {
             var queue = new MinPriorityQueue<string>();
@@ -24,6 +25,14 @@ namespace FrontierDispatch.Tests
             queue.Enqueue("cheap", 2);
             queue.Enqueue("medium", 5);
             Assert.That(queue.Dequeue(), Is.EqualTo("cheap"));
+        }
+        // Phase 3
+        [Test]
+        public void Dequeue_OnEmptyQueue_Throws()
+        {
+            var queue = new MinPriorityQueue<string>();
+
+            Assert.Throws<InvalidOperationException>(() => queue.Dequeue());
         }
 
         [Test, Ignore("Phase 4: enable when implementing Dijkstra route finding.")]
