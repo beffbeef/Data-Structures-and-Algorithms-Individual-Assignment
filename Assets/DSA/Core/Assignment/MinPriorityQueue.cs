@@ -31,6 +31,23 @@ namespace FrontierDispatch.Core
         public void Enqueue(T item, int priority)
         {
             // TODO: insert the new entry and restore the min-heap invariant.
+            
+            _heap.Add(new Entry(item, priority));
+            int index = _heap.Count - 1;
+
+            while (index > 0)
+            {
+                int parent = (index - 1) / 2;
+                if (_heap[index].Priority >= _heap[parent].Priority)
+                {
+                    break;
+                }
+                
+                (_heap[index], _heap[parent]) = (_heap[parent], _heap[index]);
+                index = (index - 1) / 2;
+                
+            }
+            
             throw new NotImplementedException();
         }
 
@@ -43,7 +60,15 @@ namespace FrontierDispatch.Core
         public T Peek()
         {
             // TODO: return the current minimum without changing the queue.
-            throw new NotImplementedException();
+            
+            if (_heap.Count == 0)
+            {
+                throw new InvalidOperationException();
+            } 
+            
+            return  _heap[0].Item;
+            
+            //throw new NotImplementedException();
         }
 
         /// <summary>
@@ -55,7 +80,20 @@ namespace FrontierDispatch.Core
         public T Dequeue()
         {
             // TODO: remove the minimum item and restore the min-heap invariant.
-            throw new NotImplementedException();
+            if (_heap.Count == 0)
+            {
+                throw new InvalidOperationException();
+            }
+            T top = _heap[0].Item;
+            
+            int lastIndex = _heap.Count - 1;
+            _heap[0] = _heap[lastIndex];
+            _heap.RemoveAt(lastIndex);
+            
+            return top;  
+            
+            
+            //throw new NotImplementedException();
         }
 
         /// <summary>
