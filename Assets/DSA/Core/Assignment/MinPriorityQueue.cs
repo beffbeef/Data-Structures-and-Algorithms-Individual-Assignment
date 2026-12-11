@@ -31,24 +31,24 @@ namespace FrontierDispatch.Core
         public void Enqueue(T item, int priority)
         {
             // TODO: insert the new entry and restore the min-heap invariant.
-            
+
             _heap.Add(new Entry(item, priority));
             int index = _heap.Count - 1;
 
             while (index > 0)
             {
-                int parent = (index - 1) / 2;
+                int parent = ParentIndex(index);
                 if (_heap[index].Priority >= _heap[parent].Priority)
                 {
                     break;
                 }
-                
-                (_heap[index], _heap[parent]) = (_heap[parent], _heap[index]);
-                index = (index - 1) / 2;
-                
+
+                Swap(index, parent);
+                index = ParentIndex(index);
+
             }
-            
-            throw new NotImplementedException();
+
+
         }
 
         /// <summary>
@@ -60,15 +60,15 @@ namespace FrontierDispatch.Core
         public T Peek()
         {
             // TODO: return the current minimum without changing the queue.
-            
+
             if (_heap.Count == 0)
             {
                 throw new InvalidOperationException();
-            } 
-            
-            return  _heap[0].Item;
-            
-            //throw new NotImplementedException();
+            }
+
+            return _heap[0].Item;
+
+
         }
 
         /// <summary>
@@ -85,15 +85,43 @@ namespace FrontierDispatch.Core
                 throw new InvalidOperationException();
             }
             T top = _heap[0].Item;
-            
+
             int lastIndex = _heap.Count - 1;
             _heap[0] = _heap[lastIndex];
             _heap.RemoveAt(lastIndex);
-            
-            return top;  
-            
-            
-            //throw new NotImplementedException();
+
+            int index = 0;
+
+            while (true)
+            {
+                int leftChild = LeftChildIndex(index);
+                int rightChild = RightChildIndex(index);
+                int smallest = index;
+
+                if (leftChild < _heap.Count && _heap[leftChild].Priority < _heap[smallest].Priority)
+                {
+                    smallest = leftChild;
+                }
+
+                if (rightChild < _heap.Count && _heap[rightChild].Priority < _heap[smallest].Priority)
+                {
+                    smallest = rightChild;
+                }
+
+                if (smallest == index)
+                {
+                    break;
+                }
+
+                Swap(index, smallest);
+                index = smallest;
+            }
+
+
+            return top;
+
+
+
         }
 
         /// <summary>
@@ -110,5 +138,34 @@ namespace FrontierDispatch.Core
             public T Item { get; }
             public int Priority { get; }
         }
+
+
+        private static int ParentIndex(int index)
+        {
+            return (index - 1) / 2;
+        }
+
+        private static int LeftChildIndex(int index)
+        {
+            return 2 * index + 1;
+        }
+
+        private static int RightChildIndex(int index)
+        {
+            return 2 * index + 2;
+        }
+
+        private void Swap(int a, int b)
+        {
+            Entry temp = _heap[a];
+            _heap[a] = _heap[b];
+            _heap[b] = temp;
+        }
+
+
+
+
+
+
     }
 }
