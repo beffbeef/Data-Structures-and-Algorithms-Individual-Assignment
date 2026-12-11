@@ -66,7 +66,7 @@ namespace FrontierDispatch.Core
 
                 expandedCount++;
 
-                if (current == startLocationId)           
+                if (current == goalLocationId)           
                 {
                     var path = new List<int>();
                     int step = goalLocationId;
