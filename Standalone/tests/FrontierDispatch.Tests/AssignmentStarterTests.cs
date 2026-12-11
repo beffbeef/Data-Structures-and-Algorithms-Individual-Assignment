@@ -35,7 +35,8 @@ namespace FrontierDispatch.Tests
             Assert.Throws<InvalidOperationException>(() => queue.Dequeue());
         }
 
-        [Test, Ignore("Phase 4: enable when implementing Dijkstra route finding.")]
+        // Phase 4
+        [Test]
         public void Dijkstra_StartEqualsGoal_ReturnsZeroCostRoute()
         {
             var finder = new DijkstraRouteFinder(WorldDatasetFactory.CreateSmall());
@@ -43,6 +44,18 @@ namespace FrontierDispatch.Tests
             Assert.That(result.Found, Is.True);
             Assert.That(result.TotalCost, Is.EqualTo(0));
             Assert.That(result.LocationIds, Is.EqualTo(new[] { 0 }));
+        }
+        
+        // Phase 4
+        [Test]
+        public void Peek_ReturnsLowestPriority_WithoutRemovingIt()
+        {
+            var queue = new MinPriorityQueue<string>();
+            queue.Enqueue("big", 9);
+            queue.Enqueue("small", 1);
+
+            Assert.That(queue.Peek(), Is.EqualTo("small"));
+            Assert.That(queue.Count, Is.EqualTo(2));
         }
 
         [Test, Ignore("Phase 5: enable when implementing bounded reachability.")]
