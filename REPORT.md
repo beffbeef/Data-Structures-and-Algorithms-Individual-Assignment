@@ -42,6 +42,21 @@ Checksum: 6267100
 Absolute time varies by machine. Keep this result for before/after comparison.
 
 
+NOW
+Allocated Memory: 3040 bytes
+Baseline world-query workload
+Locations: 6
+Connections: 16
+Iterations: 5000
+Elapsed: 0 ms
+Checksum: 6267100
+Absolute time varies by machine. Keep this result for before/after comparison.
+Frontier Dispatch - assignment starter
+Small demo locations: 6
+Find 734: North Gate
+
+
+
 ## 2. Data representation
 
 Describe important changes/retained choices, operations affected, and time/memory trade-offs.

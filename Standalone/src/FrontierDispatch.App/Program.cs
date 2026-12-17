@@ -1,12 +1,9 @@
 using System;
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using FrontierDispatch.Core;
 
-if (args.Length > 0 && args[0] == "--baseline")
-{
-    RunBaseline();
-    return;
-}
+RunBaseline();
 
 // Small sanity-check application.
 // This is separate from the larger performance workload below.
@@ -46,6 +43,13 @@ static void RunBaseline()
     }
 
     sw.Stop();
+    
+    // make another stopwatch
+    long before = GC.GetAllocatedBytesForCurrentThread();
+    world = SampleWorldFactory.CreateSmall();
+    long after = GC.GetAllocatedBytesForCurrentThread() - before;
+    // stop it here
+    Console.WriteLine($"Allocated Memory: {after} bytes");
 
     Console.WriteLine("Baseline world-query workload");
     Console.WriteLine($"Locations: {world.Locations.Count}");

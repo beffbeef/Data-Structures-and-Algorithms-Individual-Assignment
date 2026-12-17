@@ -20,14 +20,15 @@ namespace FrontierDispatch.Core
     public sealed class ReachabilityQuery
     {
         private readonly WorldData _world;
+        private readonly WorldQueries _queries;
 
-        /// <summary>
-        /// Creates a reachability query operating on the supplied world.
-        /// </summary>
+
         public ReachabilityQuery(WorldData world)
         {
             _world = world ?? throw new ArgumentNullException(nameof(world));
+            _queries = new WorldQueries(_world);
         }
+
 
         /// <summary>
         /// Returns reachable location IDs mapped to their cheapest known
@@ -38,8 +39,54 @@ namespace FrontierDispatch.Core
         /// </summary>
         public IReadOnlyDictionary<int, int> FindReachable(int startLocationId, int maxTravelCost)
         {
-            // TODO: adapt shortest-path reasoning to the travel-cost budget.
-            throw new NotImplementedException();
+            
+
+            if (_queries.FindLocationById(startLocationId) == null )
+            {
+                return new Dictionary<int, int>();
+            }
+
+
+            var bestCost = new Dictionary<int, int>();
+            var finished = new HashSet<int>();
+            var queue = new MinPriorityQueue<int>();
+            int expandedCount = 0;
+
+            bestCost[startLocationId] = 0;
+            queue.Enqueue(startLocationId, 0);
+
+            while (queue.Count > 0)
+            {
+                int current = queue.Dequeue();
+
+                if (!finished.Add(current))
+                {
+                    continue;
+                }
+
+                expandedCount++;
+
+                if (current > maxTravelCost)
+                {
+                    return bestCost;
+                }
+
+                foreach (Connection connection in _queries.FindOutgoingConnections(current))
+                {
+                    int newCost = bestCost[current] + connection.TravelCost;
+                    int destination = connection.ToLocationId;
+
+                    if ((!bestCost.TryGetValue(destination, out int oldCost) || newCost < oldCost) && newCost <= maxTravelCost)
+                    {
+                        bestCost[destination] = newCost;
+                        queue.Enqueue(destination, newCost);
+                        
+                    }
+                    
+                }
+            }
+
+            return bestCost;
         }
     }
 }

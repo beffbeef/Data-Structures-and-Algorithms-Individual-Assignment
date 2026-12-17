@@ -58,7 +58,7 @@ namespace FrontierDispatch.Tests
             Assert.That(queue.Count, Is.EqualTo(2));
         }
 
-        [Test, Ignore("Phase 5: enable when implementing bounded reachability.")]
+        [Test]
         public void Reachability_ZeroBudget_IncludesStartAtZeroCost()
         {
             var query = new ReachabilityQuery(WorldDatasetFactory.CreateSmall());
@@ -66,5 +66,27 @@ namespace FrontierDispatch.Tests
             Assert.That(result.ContainsKey(0), Is.True);
             Assert.That(result[0], Is.EqualTo(0));
         }
+       
+        [Test]
+        public void Reachability_MaxCost_ReturnsLowerThanMaxCost()
+        {
+            var query = new ReachabilityQuery(WorldDatasetFactory.CreateSmall());
+            var result = query.FindReachable(0, 10);
+             
+            int highestCost = 0;
+            foreach (var value in result.Values)
+            {
+                if (value > highestCost)
+                {
+                    highestCost = value;
+                }
+            }
+             
+            Assert.That(highestCost, Is.LessThanOrEqualTo(10));
+            
+        }
+        
+        
+        
     }
 }
