@@ -47,7 +47,6 @@ namespace FrontierDispatch.Core
             
             
             var bestCost = new Dictionary<int, int>();   
-            var previous = new Dictionary<int, int>();   
             var finished = new HashSet<int>();           
             var queue = new MinPriorityQueue<int>();     
             int expandedCount = 0;
@@ -74,7 +73,7 @@ namespace FrontierDispatch.Core
 
                     while (step != startLocationId)
                     {
-                        step = previous[step];     
+                        step = bestCost[step];     
                         path.Add(step);
                     }
 
@@ -91,7 +90,6 @@ namespace FrontierDispatch.Core
                     if (!bestCost.TryGetValue(destination, out int oldCost) || newCost < oldCost)
                     {
                         bestCost[destination] = newCost;
-                        previous[destination] = current;      
                         queue.Enqueue(destination, newCost);  
                     }
                 }

@@ -96,7 +96,7 @@ I did a couple of tests along the way. These are the ones I did:
 * Dequeue_OnEmptyQueue_Throws
 * Dijkstra_StartEqualsGoal_ReturnsZeroCostRoute
 
-I enabled those tests to check that the priority queue removes the lowest priority, that the starting position is included in the budget and that previous locations that have been reached already have a cost of 0 to travel to them as you already are there or have been there. 
+I enabled those tests to check that the priority queue removes the lowest priority, that the starting position is included in the budget and that previous locations that have been reached already have a cost of 0 to travel to them as you already are there or have been there. => here gonna fix it later.
 
 ## 6. Performance investigation
 
