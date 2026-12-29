@@ -86,8 +86,9 @@ Absolute time varies by machine. Keep this result for before/after comparison.
 Explain your route finder at a useful high level and how the travel-budget query adapts the same ideas.
 
 The goal of this part is to return all the locations, also called nodes further down, and to not go over the travel budget using Djikstras algorithm.
-The Djikstra algorithm finds the shortest paths between two nodes to reach a target node or to reach multiple nodes in the fastest or cheapest way. All while checking if the closest node is one it already has traveled to or not. 
+The Djikstra algorithm finds the shortest path between two nodes. The way it does that is it checks all the nearby paths and nodes between them from the starting node, and makes a path that is the fastest or cheapest way to the target node. It also checks if the closest node is one it already has traveled to or not, as to not spend extra time or budget on nodes it has already visited. 
 
+An effiecient way of doing that while also not going over a travel budget is to store the lowest possible value/cost of reaching a node. Right now that is 0. Then checking the lowest possible cost against the cost of traveling to the closest node. After that is done that cost is added to the budget so we know how much we have left. That same number replaces the 0 we had in the beginning and is now the number we use to check against the next bunch of connections. If the next node is cheaper than the previous, that new lower number replaces the "base" number used for checking the travel cost. The code then does the same thing again until the target node is reached.
 ## 4. Complexity
 
 | Operation | Your representation/algorithm | Complexity | Short explanation |
@@ -111,8 +112,7 @@ I did a couple of tests along the way. These are the ones I did:
 * Dequeue_OnEmptyQueue_Throws
 * Dijkstra_StartEqualsGoal_ReturnsZeroCostRoute
 
-I enabled those tests to check that the priority queue removes the lowest priority, that the starting position is included in the budget and that previous locations that have been reached already have a cost of 0 to travel to them as you already are there or have been there. => here gonna fix it later.
-
+I enabled those tests to check that the priority queue removes the lowest priority, that the starting position is included in the budget and that the starting location has a cost value of 0 that is correctly returned when checked. 
 ## 6. Performance investigation
 
 Record reproducible before/after measurements for loading/preparation, repeated runtime work, and relevant allocation behavior. Explain what changed and why.

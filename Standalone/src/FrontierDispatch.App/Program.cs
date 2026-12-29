@@ -20,17 +20,31 @@ static void RunBaseline()
 {
     // Build the dataset before timing the repeated runtime queries.
     // This baseline therefore measures query work, not world construction.
+    
+    
+    var sw1 = Stopwatch.StartNew();
+    
+    long allocatedBeforeWorldCreation = GC.GetAllocatedBytesForCurrentThread();
+    
     WorldData world = WorldDatasetFactory.CreateMedium();
     var queries = new WorldQueries(world);
-
+    
+    long allocatedAfterWorldCreation = GC.GetAllocatedBytesForCurrentThread();
+    
+    sw1.Stop();
+    
+    long allocatedBytesWorldCreation = allocatedAfterWorldCreation - allocatedBeforeWorldCreation;
+    
     // The checksum provides a stable sanity check that the workload still
     // produces equivalent results after implementation changes.
     int checksum = 0;
 
     const int iterations = 5000;
 
-    var sw = Stopwatch.StartNew();
+    var sw2 = Stopwatch.StartNew();
 
+    long allocatedBeforeWorldQuery = GC.GetAllocatedBytesForCurrentThread();
+    
     for (int i = 0; i < iterations; ++i)
     {
         // Deterministically visit many different location IDs rather than
@@ -42,20 +56,23 @@ static void RunBaseline()
         checksum += queries.FindOutgoingConnections(id).Count;
     }
 
-    sw.Stop();
+    long allocatedAfterWorldQuery = GC.GetAllocatedBytesForCurrentThread();
+
+    sw2.Stop();
+
+    long allocatedBytesWorldQuery = allocatedAfterWorldQuery - allocatedBeforeWorldQuery;
     
-    // make another stopwatch
-    long before = GC.GetAllocatedBytesForCurrentThread();
-    world = SampleWorldFactory.CreateSmall();
-    long after = GC.GetAllocatedBytesForCurrentThread() - before;
-    // stop it here
-    Console.WriteLine($"Allocated Memory: {after} bytes");
+    
+    Console.WriteLine($"World preparation: {sw1.Elapsed.TotalMilliseconds:F3} ms");
+    Console.WriteLine($"World preparation allocations: {allocatedBytesWorldCreation} bytes");
+    Console.WriteLine($"Query time: {sw2.Elapsed.TotalMilliseconds:F3} ms");
+    Console.WriteLine($"Query allocations: {allocatedBytesWorldQuery} bytes");
 
     Console.WriteLine("Baseline world-query workload");
     Console.WriteLine($"Locations: {world.Locations.Count}");
     Console.WriteLine($"Connections: {world.Connections.Count}");
     Console.WriteLine($"Iterations: {iterations}");
-    Console.WriteLine($"Elapsed: {sw.ElapsedMilliseconds} ms");
+    //Console.WriteLine($"Elapsed: {sw.ElapsedMilliseconds} ms");
     Console.WriteLine($"Checksum: {checksum}");
     Console.WriteLine("Absolute time varies by machine. Keep this result for before/after comparison.");
 }
