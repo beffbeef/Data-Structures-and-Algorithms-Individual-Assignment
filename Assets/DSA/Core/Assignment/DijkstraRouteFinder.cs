@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-
 namespace FrontierDispatch.Core
 {
     // Assignment Phase 4.
@@ -15,6 +14,7 @@ namespace FrontierDispatch.Core
     /// </summary>
     public sealed class DijkstraRouteFinder
     {
+        
         private readonly WorldData _world;
         private readonly WorldQueries _queries;
 
@@ -38,34 +38,34 @@ namespace FrontierDispatch.Core
         {
             // TODO: implement Dijkstra using your prepared world representation
             // and MinPriorityQueue<T>.
-
+            
             if (_queries.FindLocationById(startLocationId) == null ||
                 _queries.FindLocationById(goalLocationId) == null)
             {
                 return new RouteResult(false, new List<int>(), 0, 0);
             }
-
-            var bestCost = new Dictionary<int, int>();
-            var previous = new Dictionary<int, int>();
-            var finished = new HashSet<int>();
-            var queue = new MinPriorityQueue<int>();
+            
+            
+            var bestCost = new Dictionary<int, int>();   
+            var finished = new HashSet<int>();           
+            var queue = new MinPriorityQueue<int>();     
             int expandedCount = 0;
 
-            bestCost[startLocationId] = 0;
-            queue.Enqueue(startLocationId, 0);
-
+            bestCost[startLocationId] = 0 ;            
+            queue.Enqueue(startLocationId, 0); 
+            
             while (queue.Count > 0)
             {
                 int current = queue.Dequeue();
 
-                if (!finished.Add(current))
+                if (!finished.Add(current))    
                 {
-                    continue;
+                    continue;                  
                 }
 
                 expandedCount++;
 
-                if (current == goalLocationId)
+                if (current == goalLocationId)           
                 {
                     var path = new List<int>();
                     int step = goalLocationId;
@@ -73,11 +73,11 @@ namespace FrontierDispatch.Core
 
                     while (step != startLocationId)
                     {
-                        step = previous[step];
+                        step = bestCost[step];     
                         path.Add(step);
                     }
 
-                    path.Reverse();
+                    path.Reverse();                
 
                     return new RouteResult(true, path, bestCost[goalLocationId], expandedCount);
                 }
@@ -90,13 +90,15 @@ namespace FrontierDispatch.Core
                     if (!bestCost.TryGetValue(destination, out int oldCost) || newCost < oldCost)
                     {
                         bestCost[destination] = newCost;
-                        previous[destination] = current;
-                        queue.Enqueue(destination, newCost);
+                        queue.Enqueue(destination, newCost);  
                     }
                 }
             }
-
+          
             return new RouteResult(false, new List<int>(), 0, expandedCount);
+            
+            
+            
         }
     }
 }

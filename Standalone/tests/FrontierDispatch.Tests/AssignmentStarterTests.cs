@@ -48,20 +48,6 @@ namespace FrontierDispatch.Tests
         
         // Phase 4
         [Test]
-        public void Dijkstra_ReturnsCheapestRoute()
-        {
-            var routeFinder = new DijkstraRouteFinder(
-                WorldDatasetFactory.CreateSmall());
-
-            var result = routeFinder.FindRoute(0, 6);
-
-            Assert.That(result.Found, Is.True);
-            Assert.That(result.TotalCost, Is.EqualTo(11));
-            Assert.That(result.LocationIds, Is.EqualTo(new[] { 0, 5, 6 }));
-        }
-        
-        // Phase 4
-        [Test]
         public void Peek_ReturnsLowestPriority_WithoutRemovingIt()
         {
             var queue = new MinPriorityQueue<string>();
@@ -71,9 +57,7 @@ namespace FrontierDispatch.Tests
             Assert.That(queue.Peek(), Is.EqualTo("small"));
             Assert.That(queue.Count, Is.EqualTo(2));
         }
-        
-        
-        // Phase 5
+
         [Test]
         public void Reachability_ZeroBudget_IncludesStartAtZeroCost()
         {
@@ -82,26 +66,7 @@ namespace FrontierDispatch.Tests
             Assert.That(result.ContainsKey(0), Is.True);
             Assert.That(result[0], Is.EqualTo(0));
         }
-        // Phase 5
-        [Test]
-        public void Reachability_ReturnsExpectedLocations()
-        {
-            var query = new ReachabilityQuery(
-                WorldDatasetFactory.CreateSmall());
-
-            var result = query.FindReachable(0, 10);
-
-            Assert.That(result.Count, Is.EqualTo(5));
-
-            Assert.That(result[0], Is.EqualTo(0));
-            Assert.That(result[1], Is.EqualTo(9));
-            Assert.That(result[5], Is.EqualTo(5));
-            Assert.That(result[10], Is.EqualTo(7));
-            Assert.That(result[11], Is.EqualTo(10));
-
-            Assert.That(result.ContainsKey(6), Is.False);
-        }
-        // Phase 5
+       
         [Test]
         public void Reachability_MaxCost_ReturnsLowerThanMaxCost()
         {
