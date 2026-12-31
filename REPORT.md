@@ -109,12 +109,13 @@ I enabled those tests to check that the priority queue removes the lowest priori
 Record reproducible before/after measurements for loading/preparation, repeated runtime work, and relevant allocation behavior. Explain what changed and why.
 
 | Measurement| Start | End (Improved)|
-| --- | --- | --- |
+| --- | --- | ---|
 | World prep/build time| 2.006 to 3.322 ms| 3.188 to 4.259 ms |
 | Median, World prep/build time | 2.423 ms| 3.583 ms|
 | Query time         | 900.926 to 949.759 ms  | 0.693 to 1.167 ms    |
 | Median, Query time | 922.959 ms            | 0.901 ms    |
 | Query Allocations     | 440000 bytes       | 0 bytes    |
+| World preparation allocations     | 1093072 bytes       | 1744368 bytes    |
 | Checksum                  | 6267100               | 6267100    |
 
 I did five test both with the first version we got and with the improved version I made myself. I decided to make the results extra clear with median numbers of my five tests above. 
